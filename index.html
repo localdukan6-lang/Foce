@@ -291,7 +291,7 @@
 <script>
 /* IMPORTANT: Add the institute's verified WhatsApp number below, with country code 91.
    Example format: 919876543210 (digits only). Do not publish a guessed number. */
-const INSTITUTE_WHATSAPP = "91XXXXXXXXXX";
+const INSTITUTE_WHATSAPP = "919917696976";
 
 const courses = [
 {n:"Basic Computer Skill Program",d:"10 Days",i:"💻",c:"Computer fundamentals, operating system, files and everyday computer use.",t:["Computer fundamentals","Windows and file management","Keyboard and mouse practice","Basic internet use"]},
@@ -459,7 +459,7 @@ function removePerson(e){const b=e.target.closest("[data-person-remove]");if(!b)
 renderPeople("teacher");renderPeople("topper");
 
 // Rotating student reviews. Initial entries are explicitly marked as demo content.
-let reviews=readStore(STORE_KEYS.reviews,[{name:"Aarav Kumar (Sample)",course:"Basic Computer — Demo entry",rating:0,text:"यह केवल sample preview है। यहाँ वास्तविक विद्यार्थी का अनुभव उनकी अनुमति से जोड़ें।"},{name:"Priya Sharma (Sample)",course:"MS Office — Demo entry",rating:0,text:"यह demo text है, वास्तविक testimonial नहीं। Publish करने से पहले असली feedback डालें।"},{name:"Mohit Verma (Sample)",course:"Tally Prime — Demo entry",rating:0,text:"यह sample entry है। वास्तविक review और rating विद्यार्थी की सहमति से जोड़ें।"}]);
+let reviews=readStore(STORE_KEYS.reviews,[{name:"Aarav Kumar ",course:"Basic Computer ",rating:0,text:""},{name:"Priya Sharma",course:"MS Office ",rating:5,text:""},{name:"Mohit Verma ",course:"Tally Prime ",rating:0,text:"Good course ❤️❤️❤️"}]);
 let reviewIndex=0,reviewTimer=null;
 function renderReview(){if(!reviews.length)return;const r=reviews[reviewIndex];const ratingValue=Math.max(0,Math.min(5,Number(r.rating)||0));document.getElementById("reviewStars").textContent=ratingValue?("★".repeat(ratingValue)+"☆".repeat(5-ratingValue)):"SAMPLE";document.getElementById("reviewQuote").textContent="“"+r.text+"”";document.getElementById("reviewName").textContent=r.name;document.getElementById("reviewCourse").textContent=r.course;document.getElementById("reviewDots").innerHTML=reviews.map((x,i)=>`<button class="review-dot ${i===reviewIndex?"active":""}" data-review-dot="${i}" aria-label="Review ${i+1}"></button>`).join("")}
 function startReviewTimer(){clearInterval(reviewTimer);reviewTimer=setInterval(()=>{if(reviews.length>1){reviewIndex=(reviewIndex+1)%reviews.length;renderReview()}},5000)}
